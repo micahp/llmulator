@@ -72,7 +72,7 @@ def verify_export(data, directory, decode):
     entries = {row["address"] for row in accepted}
     unresolved = []
     for row in accepted:
-        for target in row["flows"] + ([row["fallthrough"]] if row["fallthrough"] is not None else []):
+        for target in row["flows"] + ([row["fallthrough"]] if row.get("fallthrough") is not None else []):
             if target not in entries:
                 unresolved.append({"from": row["address"], "target": target, "reason": "no independently accepted target"})
         if row["computed"]:

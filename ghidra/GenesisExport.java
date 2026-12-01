@@ -1,6 +1,7 @@
 // Export static candidates, flow edges, references, and C-like decompiler results.
 // @category LLMulator
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import ghidra.app.script.GhidraScript;
 import ghidra.app.decompiler.DecompInterface;
 import ghidra.app.decompiler.DecompileResults;
@@ -14,7 +15,7 @@ import java.io.BufferedWriter;
 import java.util.*;
 
 public class GenesisExport extends GhidraScript {
-    private final Gson gson = new Gson();
+    private final Gson gson = new GsonBuilder().serializeNulls().create();
     private Map<String, Object> row() { return new LinkedHashMap<>(); }
     private void emit(BufferedWriter out, Map<String, Object> row) throws Exception {
         out.write(gson.toJson(row)); out.newLine();

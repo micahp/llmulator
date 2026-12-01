@@ -28,7 +28,7 @@ This is **not a finished emulator or a completed decompilation**. Source recover
 python tools/inspect_genesis.py "/path/to/your/John Madden Football.zip" --out local-analysis/madden
 ```
 
-Optional: install Capstone (M68K support) for conservative entry-point tracing. No ROM or generated proprietary asset is included. Bring your own lawful copy; don't commit ROMs or full extracted game contents.
+The included dependency-free decoder traces a small verified instruction subset and stops at unknown opcodes. A complete M68000 decoder is the next milestone. No ROM or generated proprietary asset is included. Bring your own lawful copy; don't commit ROMs or full extracted game contents.
 
 ## Roadmap
 

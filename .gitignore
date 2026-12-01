@@ -1,0 +1,8 @@
+/roms/
+/local-analysis/
+*.bin
+*.gen
+*.rom
+*.zip
+*.state
+__pycache__/

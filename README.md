@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/llmulator-wordmark.svg" alt="LLMulator" width="520"></p>
+<p align="center"><img src="assets/brand/llmulator-wordmark.png" alt="LLMulator" width="520"></p>
 
 # LLMulator
 
@@ -39,4 +39,4 @@ The included dependency-free decoder traces a small verified instruction subset 
 
 ## Branding
 
-The [SVG icon](assets/brand/llmulator-icon.svg) and [wordmark](assets/brand/llmulator-wordmark.svg) are an editable reconstruction of the 2025 LLMulator design concept, not the original exported artwork.
+The approved [standalone icon](assets/brand/llmulator-icon.webp) is the original uploaded artwork. The [wordmark](assets/brand/llmulator-wordmark.png) is the approved corrected version with the extra character removed. Both assets preserve their transparent backgrounds.

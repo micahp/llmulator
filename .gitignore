@@ -6,3 +6,6 @@
 *.zip
 *.state
 __pycache__/
+/.venv/
+*.gpr
+*.rep/

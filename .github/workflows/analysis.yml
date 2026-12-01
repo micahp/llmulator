@@ -1,0 +1,55 @@
+name: Genesis toolchain
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-rom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install -r requirements-analysis.txt
+      - name: Fetch pinned Ghidra distribution
+        run: |
+          curl -fL --retry 3 https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.0.4_build/ghidra_12.0.4_PUBLIC_20260303.zip -o "$RUNNER_TEMP/ghidra.zip"
+          echo "c3b458661d69e26e203d739c0c82d143cc8a4a29d9e571f099c2cf4bda62a120  $RUNNER_TEMP/ghidra.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ghidra.zip" -d "$RUNNER_TEMP"
+          echo "GHIDRA_HOME=$RUNNER_TEMP/ghidra_12.0.4_PUBLIC" >> "$GITHUB_ENV"
+      - name: Analyze synthetic cartridge
+        run: |
+          mkdir -p local-analysis
+          python tests/test_toolchain.py --write-fixture local-analysis/fixture.bin
+          python tools/analyze_rom.py local-analysis/fixture.bin --session local-analysis/smoke --timeout 600 --decompile-limit 10
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("local-analysis/smoke")
+          r = json.loads((p / "report.json").read_text())
+          assert r["reset_decoded"] and r["decompiled_candidates"] >= 1, r
+          rows = [json.loads(l) for l in (p / "export/accepted-instructions.jsonl").read_text().splitlines()]
+          addresses = {r["address"] for r in rows}
+          assert {0x200, 0x202, 0x204, 0x20a, 0x20c} <= addresses, rows
+          assert any(r["address"] == 0x202 and 0x20a in r["flows"] for r in rows)
+          assert r["decoder_disagreements"] == 0, r
+          PY
+      - name: Synthetic fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-analysis
+          path: |
+            local-analysis/smoke/*.json
+            local-analysis/smoke/*.log
+            local-analysis/smoke/export/*.json*
+          if-no-files-found: ignore

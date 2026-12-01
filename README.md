@@ -28,7 +28,15 @@ This is **not a finished emulator or a completed decompilation**. Source recover
 python tools/inspect_genesis.py "/path/to/your/John Madden Football.zip" --out local-analysis/madden
 ```
 
-The included dependency-free decoder traces a small verified instruction subset and stops at unknown opcodes. A complete M68000 decoder is the next milestone. No ROM or generated proprietary asset is included. Bring your own lawful copy; don't commit ROMs or full extracted game contents.
+The preceding command is the legacy identity/subset baseline. For the new Ghidra + Capstone pipeline, install Java 21, Ghidra 12.0.4 and the pinned requirements, then run:
+
+```sh
+python -m pip install -r requirements-analysis.txt
+export GHIDRA_HOME=/path/to/ghidra_12.0.4_PUBLIC
+python tools/analyze_rom.py "/path/to/John Madden Football.zip" --session local-analysis/madden-001
+```
+
+See [toolchain documentation](docs/TOOLCHAIN.md) for setup, output formats, validation and limitations. This pipeline exports static candidates and pseudocode, not a certified decompilation. No ROM or generated proprietary asset is included. Bring your own lawful copy; don't commit ROMs or full extracted game contents.
 
 ## Roadmap
 
